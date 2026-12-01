@@ -83,7 +83,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .b{font-weight:700}
 
 /* latest edition section */
-.ed-sec{background:var(--cream)}
+.ed-sec{background:#000;clip-path:polygon(0 0,50% calc(63 * var(--u)),100% 0,100% 100%,0 100%)}
 .card{display:block;transition:transform .5s ease-in-out}
 .card:hover{transform:scale(1.04)}
 .card img{width:100%;height:100%;display:block}
@@ -266,6 +266,11 @@ img.a{object-fit:contain;display:block}
 .hx-sp{width:5%;aspect-ratio:1;background:#000;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:hxsp 3.6s ease-in-out infinite}
 .hx-sp.s1{left:12%;top:18%;animation-delay:.4s}.hx-sp.s2{right:10%;top:30%;animation-delay:1.6s;width:4%}
 .hx-sp.s3{left:8%;bottom:22%;animation-delay:2.4s;width:3.5%}.hx-sp.s4{right:14%;bottom:12%;animation-delay:3.1s}
+/* hero: puntini a mezzatinta + grana sotto il gatto */
+.hx:before,.hx:after{content:"";position:absolute;left:calc(-302 * var(--u));width:calc(1024 * var(--u));top:calc(-48 * var(--u));bottom:calc(-2 * var(--u));pointer-events:none}
+.hx:before{background-image:radial-gradient(circle,#070606 0 calc(1.25 * var(--u)),transparent calc(1.5 * var(--u))),radial-gradient(circle,#070606 0 calc(1.25 * var(--u)),transparent calc(1.5 * var(--u)));background-size:calc(14 * var(--u)) calc(14 * var(--u));background-position:0 0,calc(7 * var(--u)) calc(7 * var(--u));opacity:.5;-webkit-mask-image:radial-gradient(ellipse 46% 58% at 50% 54%,#000 28%,transparent 78%);mask-image:radial-gradient(ellipse 46% 58% at 50% 54%,#000 28%,transparent 78%)}
+.hx:after{background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.85%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E");background-size:160px 160px;opacity:.2;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 58% 70% at 50% 54%,#000 35%,transparent 92%);mask-image:radial-gradient(ellipse 58% 70% at 50% 54%,#000 35%,transparent 92%)}
+@media (max-width:680px){.hx:before,.hx:after{left:-16px;width:calc(100% + 32px);top:-8px;bottom:-8px}}
 @keyframes hxsp{0%,100%{opacity:0;transform:scale(.3) rotate(0)}40%{opacity:1;transform:scale(1) rotate(45deg)}70%{opacity:0;transform:scale(.4) rotate(90deg)}}
 @media (prefers-reduced-motion:reduce){.hx *{animation:none!important;transition:none!important}.hx-sun,.hx-cat{opacity:1!important}}
 /* home: instagram nella hero */
