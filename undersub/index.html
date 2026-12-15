@@ -2417,8 +2417,8 @@ body.mk-lock{overflow:hidden}
   <section class="lkm-sec" aria-labelledby="lk-h01">
     <header class="lkm-h"><span class="lkm-n">01</span><h2 id="lk-h01">Biglietti</h2><span class="lkm-lab">DAY TWO ✶ DAY ONE</span></header>
     <div class="lkm-grid" style="--c:2">
-      <a class="lkt hot" href="#" data-wip="DAY TWO · TICKET" data-k="I" data-s="Ticket here!"><span class="lkt-i"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M6 18h48v8a5 5 0 0 0 0 10v8H6v-8a5 5 0 0 0 0-10Z"/><path d="M40 18v26" stroke-dasharray="3 4"/><path d="M15 27h16M15 34h10"/></svg></span><span class="mn-n">I</span><span class="lkt-t">Day Two</span><span class="lkt-s">Ticket here!</span><span class="lkt-go" aria-hidden="true">→</span></a>
-      <a class="lkt" href="#" data-wip="DAY ONE · ISCRIZIONI" data-k="II" data-s="Free entry · iscrizioni"><span class="lkt-i"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="12" y="8" width="30" height="44" rx="3"/><path d="M19 18h16M19 26h16M19 34h8"/><path d="M50 22 34 44l-6 3 1-7 16-21Z"/></svg></span><span class="mn-n">II</span><span class="lkt-t">Day One</span><span class="lkt-s">Free entry · iscrizioni</span><span class="lkt-go" aria-hidden="true">→</span></a>
+      <a class="lkt hot" href="#" data-tix="DAY TWO" data-k="I" data-s="Ticket here!"><span class="lkt-i"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M6 18h48v8a5 5 0 0 0 0 10v8H6v-8a5 5 0 0 0 0-10Z"/><path d="M40 18v26" stroke-dasharray="3 4"/><path d="M15 27h16M15 34h10"/></svg></span><span class="mn-n">I</span><span class="lkt-t">Day Two</span><span class="lkt-s">Ticket here!</span><span class="lkt-go" aria-hidden="true">→</span></a>
+      <a class="lkt" href="#" data-tix="DAY ONE" data-k="II" data-s="Free entry · iscrizioni"><span class="lkt-i"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="12" y="8" width="30" height="44" rx="3"/><path d="M19 18h16M19 26h16M19 34h8"/><path d="M50 22 34 44l-6 3 1-7 16-21Z"/></svg></span><span class="mn-n">II</span><span class="lkt-t">Day One</span><span class="lkt-s">Free entry · iscrizioni</span><span class="lkt-go" aria-hidden="true">→</span></a>
     </div>
   </section>
   <section class="lkm-sec" aria-labelledby="lk-h02">
@@ -3458,6 +3458,16 @@ body.mn-lock{overflow:hidden}
     <button type="button" class="pop-ok" data-pop-close>OK, TORNO PRESTO <span aria-hidden="true">→</span></button>
   </div>
 </div>
+<div class="pop" id="pop-tix" role="dialog" aria-modal="true" aria-labelledby="pop-tix-t" hidden>
+  <div class="pop-bg" data-pop-close></div>
+  <div class="pop-c">
+    <button type="button" class="pop-x" data-pop-close aria-label="Chiudi">×</button>
+    <p class="pop-k">✶ BIGLIETTI ✶ SUBURBIÆ</p>
+    <p class="pop-t" id="pop-tix-t">Non ancora<br><em>disponibili.</em></p>
+    <p class="pop-d">I biglietti e le iscrizioni non sono ancora aperti. Torna a trovarci: lo annunceremo qui e sui nostri canali.</p>
+    <button type="button" class="pop-ok" data-pop-close>OK, TORNO PRESTO <span aria-hidden="true">→</span></button>
+  </div>
+</div>
 <div class="pop" id="pop-wip" role="dialog" aria-modal="true" aria-labelledby="pop-wip-t" hidden>
   <div class="pop-bg" data-pop-close></div>
   <div class="pop-c">
@@ -3818,7 +3828,7 @@ article.a>.ph{grid-column:1 / -1}
   if('IntersectionObserver' in window){var offIO=new IntersectionObserver(function(en){en.forEach(function(e){var t=e.target;t.classList.toggle('is-off',!e.isIntersecting);t.querySelectorAll('svg').forEach(function(sv){if(sv.pauseAnimations&&sv.querySelector('animate,animateTransform,animateMotion')){e.isIntersecting?sv.unpauseAnimations():sv.pauseAnimations()}})})},{rootMargin:'120px 0px'});
     document.querySelectorAll('.view > *, .view > div > *').forEach(function(el){if(el.offsetParent!==undefined)offIO.observe(el)})}
   /* --- camping: pass non ancora aperto (popup) --- */
-  [['pop-pass','[data-pass]'],['pop-wip','[data-wip]']].forEach(function(cf){var pp=document.getElementById(cf[0]);if(!pp)return;var back=null,wk=pp.querySelector('.pop-wk');
+  [['pop-pass','[data-pass]'],['pop-tix','[data-tix]'],['pop-wip','[data-wip]']].forEach(function(cf){var pp=document.getElementById(cf[0]);if(!pp)return;var back=null,wk=pp.querySelector('.pop-wk');
     function open(e){e.preventDefault();back=document.activeElement;if(wk)wk.textContent=e.currentTarget.dataset.wip;pp.hidden=false;void pp.offsetWidth;pp.classList.add('on');document.body.classList.add('mk-lock');setTimeout(function(){pp.querySelector('.pop-ok').focus()},200)}
     function close(){if(!pp.classList.contains('on'))return;pp.classList.remove('on');document.body.classList.remove('mk-lock');setTimeout(function(){pp.hidden=true},350);if(back&&back.focus)back.focus()}
     document.querySelectorAll(cf[1]).forEach(function(el){el.addEventListener('click',open);el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')open(e)})});
@@ -3863,7 +3873,7 @@ article.a>.ph{grid-column:1 / -1}
   var toast=document.getElementById('toast'),tt;
   function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},2200)}
   document.addEventListener('click',function(ev){
-    var a=ev.target.closest('a[href="#"]:not([data-wip]):not([data-pass])');
+    var a=ev.target.closest('a[href="#"]:not([data-wip]):not([data-pass]):not([data-tix])');
     if(a){ev.preventDefault();say('Link segnaposto — '+(a.dataset.ph||a.textContent.trim()||a.getAttribute('aria-label')||'da collegare'))}
   });
 
