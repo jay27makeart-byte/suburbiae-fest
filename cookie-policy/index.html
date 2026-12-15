@@ -271,6 +271,34 @@ img.a{object-fit:contain;display:block}
 .hx:before{background-image:radial-gradient(circle,#070606 0 calc(1.25 * var(--u)),transparent calc(1.5 * var(--u))),radial-gradient(circle,#070606 0 calc(1.25 * var(--u)),transparent calc(1.5 * var(--u)));background-size:calc(14 * var(--u)) calc(14 * var(--u));background-position:0 0,calc(7 * var(--u)) calc(7 * var(--u));opacity:.5;-webkit-mask-image:radial-gradient(ellipse 46% 58% at 50% 54%,#000 28%,transparent 78%);mask-image:radial-gradient(ellipse 46% 58% at 50% 54%,#000 28%,transparent 78%)}
 .hx:after{background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.85%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E");background-size:160px 160px;opacity:.2;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 58% 70% at 50% 54%,#000 35%,transparent 92%);mask-image:radial-gradient(ellipse 58% 70% at 50% 54%,#000 35%,transparent 92%)}
 @media (max-width:680px){.hx:before,.hx:after{left:-16px;width:calc(100% + 32px);top:-8px;bottom:-8px}}
+/* hero: tavola */
+.hx:before,.hx:after{display:none}
+.hxa{left:calc(-302 * var(--u));width:calc(1024 * var(--u));top:calc(-48 * var(--u));bottom:calc(-14 * var(--u));pointer-events:none;color:var(--ink)}
+.hxa>*{position:absolute}
+.hxa-cols{left:calc(20 * var(--u));width:calc(984 * var(--u));top:calc(34 * var(--u));bottom:calc(2 * var(--u));background-image:repeating-linear-gradient(90deg,rgba(7,6,6,.28) 0 1px,transparent 1px calc(82 * var(--u)));border-right:1px solid rgba(7,6,6,.28)}
+.hxa-rows{left:calc(20 * var(--u));width:calc(984 * var(--u));top:calc(34 * var(--u));bottom:calc(2 * var(--u));background-image:repeating-linear-gradient(0deg,rgba(7,6,6,.14) 0 1px,transparent 1px calc(41 * var(--u)))}
+.hxa-plate{left:calc(342 * var(--u));top:calc(88 * var(--u));width:calc(340 * var(--u));height:calc(340 * var(--u));border-radius:50%;background-image:radial-gradient(circle,var(--red) 0 calc(1.7 * var(--u)),transparent calc(2.2 * var(--u)));background-size:calc(9 * var(--u)) calc(9 * var(--u));-webkit-mask-image:radial-gradient(circle,#000 55%,transparent 71%);mask-image:radial-gradient(circle,#000 55%,transparent 71%)}
+.hxa-reg{width:calc(16 * var(--u));height:calc(16 * var(--u));border:1px solid var(--ink);border-radius:50%}
+.hxa-reg:before,.hxa-reg:after{content:"";position:absolute;left:50%;top:-40%;width:1px;height:180%;background:var(--ink)}
+.hxa-reg:after{rotate:90deg}
+.hxa-reg.a{left:calc(8 * var(--u));top:calc(250 * var(--u))}.hxa-reg.b{right:calc(8 * var(--u));top:calc(250 * var(--u))}
+.hxa-reg.c{left:calc(8 * var(--u));bottom:calc(8 * var(--u))}.hxa-reg.d{right:calc(8 * var(--u));bottom:calc(8 * var(--u))}
+.hxa-ruler{left:calc(20 * var(--u));width:calc(984 * var(--u));bottom:calc(8 * var(--u));height:calc(14 * var(--u));border-top:1px solid var(--ink);background-image:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px calc(8.2 * var(--u)));background-size:100% calc(5 * var(--u));background-repeat:repeat-x}
+.hxa-ruler:after{content:"";position:absolute;left:0;right:0;top:0;height:calc(9 * var(--u));background-image:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px calc(82 * var(--u)))}
+.hxa-c{font:400 max(7px,calc(11.5 * var(--u)))/1.4 var(--mono,"Space Mono",monospace);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.hxa-c b{color:var(--red);font-weight:700}
+.hxa-c.tav{left:calc(34 * var(--u));top:calc(56 * var(--u))}
+.hxa-big{left:calc(34 * var(--u));top:calc(82 * var(--u));font:italic 400 calc(44 * var(--u))/1 "Instrument Serif",serif;letter-spacing:-.01em}
+.hxa-c.fig{left:calc(34 * var(--u));top:calc(192 * var(--u))}
+.hxa-c.vt{left:calc(262 * var(--u));top:calc(84 * var(--u));writing-mode:vertical-rl;rotate:180deg;font-size:max(7px,calc(10.5 * var(--u)))}
+.hxa-c.ed{right:calc(34 * var(--u));top:calc(56 * var(--u))}
+.hxa-c.lv{right:calc(70 * var(--u));top:calc(100 * var(--u));text-align:right}
+.hxa-n{right:calc(34 * var(--u));top:calc(100 * var(--u));display:flex;flex-direction:column;align-items:flex-end;gap:calc(3 * var(--u))}
+.hxa-n span{position:static;display:block;min-width:calc(30 * var(--u));text-align:center;padding:calc(3 * var(--u)) calc(3 * var(--u));border:1px solid var(--ink);font:700 max(7px,calc(12 * var(--u)))/1 var(--mono,"Space Mono",monospace);transition:background .25s,color .25s,border-color .25s}
+.hxa-n span.on{background:var(--red);border-color:var(--red);color:#fff}
+@media (max-width:680px){.hxa{left:-16px;width:calc(100% + 32px);top:-8px;bottom:-8px}.hxa-cols{left:16px;width:calc(100% - 32px);top:6px;bottom:30px;background-image:repeating-linear-gradient(90deg,rgba(7,6,6,.28) 0 1px,transparent 1px calc((100vw - 32px) / 4))}.hxa-rows{left:16px;width:calc(100% - 32px);top:6px;bottom:30px}.hxa-plate{left:50%;top:50%;translate:-50% -50%;width:92vw;height:92vw}.hxa-ruler{left:16px;width:calc(100% - 32px);bottom:8px}.hxa-ruler:after{background-image:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px calc((100vw - 32px) / 4))}.hxa-c,.hxa-big,.hxa-n,.hxa-reg.a,.hxa-reg.b{display:none}.hxa-reg.c{left:2px;bottom:6px}.hxa-reg.d{right:2px;bottom:6px}}
+
+
 @keyframes hxsp{0%,100%{opacity:0;transform:scale(.3) rotate(0)}40%{opacity:1;transform:scale(1) rotate(45deg)}70%{opacity:0;transform:scale(.4) rotate(90deg)}}
 @media (prefers-reduced-motion:reduce){.hx *{animation:none!important;transition:none!important}.hx-sun,.hx-cat{opacity:1!important}}
 /* home: instagram nella hero */
@@ -397,6 +425,7 @@ img.a{object-fit:contain;display:block}
 
   <!-- hero eye + sun -->
   <div class="a hero3 hx" style="--x:302;--y:80;--w:420;--h:420">
+    <div class="hxa" aria-hidden="true"><i class="hxa-rows"></i><i class="hxa-cols"></i><i class="hxa-plate"></i><i class="hxa-reg a"></i><i class="hxa-reg b"></i><i class="hxa-reg c"></i><i class="hxa-reg d"></i><i class="hxa-ruler"></i><span class="hxa-c tav"><b>TAV. I</b> ✶ FOGLIO N°01</span><span class="hxa-big">Il gatto<br>nero.</span><span class="hxa-c fig">FIG. 1 — Nove vite,<br>zero paura.<br>Unexpected Fest,<br>Teramo.</span><span class="hxa-c vt">ARENA DE CAROLIS ✶ PARCO FLUVIALE ✶ VIA DEL TIRO</span><span class="hxa-c ed"><b>III</b> EDIZIONE ✶ DAY ONE · DAY TWO</span><span class="hxa-c lv">LE NOVE VITE</span><span class="hxa-n"><span>I</span><span>II</span><span>III</span><span>IV</span><span>V</span><span>VI</span><span>VII</span><span>VIII</span><span>IX</span></span></div>
     <div class="hx-sunw"><div class="hx-beat"><img class="hx-sun" src="/assets/sun-red.webp" alt=""></div></div>
     <i class="hx-sp s1" aria-hidden="true"></i><i class="hx-sp s2" aria-hidden="true"></i><i class="hx-sp s3" aria-hidden="true"></i><i class="hx-sp s4" aria-hidden="true"></i>
     <div class="hx-catw"><div class="hx-cat">
@@ -417,7 +446,7 @@ img.a{object-fit:contain;display:block}
   <div class="grp row patr-row">
     <div style="display:contents">
       <p class="a t f-mono c-r" style="--x:20;--y:570;--w:170;--fs:13;--lh:11;--ls:-1.2">PATROCINIO</p>
-      <a href="/jay27/" aria-label="JAY27, chi siamo" style="display:contents"><svg class="a jay" style="--x:20;--y:588;--w:200;--h:44;overflow:visible" viewBox="0 0 200 44" role="img" aria-label="JAY27"><text x="0" y="42" font-family="Instrument Serif, Times New Roman, serif" font-size="46" fill="#000" letter-spacing="-.5">JAY27</text></svg></a>
+      <a href="/jay27/" aria-label="JAY27, chi siamo" style="display:contents"><img class="a jay" src="/assets/jay27-logo-pieno.svg" alt="JAY27" style="--x:20;--y:588;--w:72.2;--h:44"></a>
     </div>
     <p class="a t f-mono c-r deco" style="--x:906.4;--y:570;--w:97.6;--fs:13;--lh:11;--ls:-1.2">PATROCINIO</p>
     <img class="a keepw patr" src="/assets/patrocinio-teramo.webp" alt="Città di Teramo" style="--x:906.4;--y:588;--w:34.9;--h:44">
@@ -2893,7 +2922,8 @@ a.fq-card{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
   </header>
 
   <div class="jy-hero">
-    <h1 class="jy-title" tabindex="0" aria-label="JAY27"><span class="jy-spin" aria-hidden="true">JAY<span>27</span></span></h1>
+    <div class="jy-gw" aria-hidden="true"><i class="jy-g jy-g-d"></i><i class="jy-g jy-g-u"></i></div>
+    <h1 class="jy-title" tabindex="0" aria-label="JAY27"><span class="jy-spin" aria-hidden="true"><img class="jy-logo" src="/assets/jay27-logo-bianco.svg" alt=""></span></h1>
   </div>
 
   <div class="jy-marq" aria-hidden="true"><div class="jy-marq-in">MAKE ART ✶ JAY27 ✶ TERAMO ✶ ABRUZZO ✶ DAL BASSO ✶ MAKE ART ✶ JAY27 ✶ TERAMO ✶ ABRUZZO ✶ DAL BASSO ✶&nbsp;</div></div>
@@ -3027,8 +3057,18 @@ a.fq-card{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
 .jy-date{margin-left:auto}
 .jy-x{display:grid;place-items:center;width:44px;height:30px;border:1px solid #fff;border-radius:4px;font:22px/1 var(--roboto);transition:background .2s,color .2s}
 .jy-x:hover{background:#fff;color:#000}
-.jy-hero{display:grid;place-items:center;padding-block:clamp(28px,5vw,80px);perspective:1400px}
+.jy-hero{display:grid;place-items:center;padding-block:clamp(28px,5vw,80px);perspective:1400px;position:relative}
+.jy-title{position:relative;z-index:1}
+.jy-gw{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;perspective:520px;perspective-origin:50% 50%}
+.jy-g{position:absolute;left:-60%;width:220%;height:75%;background-image:linear-gradient(#fff 1.5px,transparent 1.5px),linear-gradient(90deg,#fff 1.5px,transparent 1.5px);background-size:84px 84px;animation:jygrid 1.8s linear infinite;opacity:.95}
+.jy-g-d{top:60%;transform-origin:50% 0;transform:rotateX(72deg);-webkit-mask-image:linear-gradient(to bottom,#000 0,transparent 85%);mask-image:linear-gradient(to bottom,#000 0,transparent 85%)}
+.jy-g-u{bottom:40%;transform-origin:50% 100%;transform:rotateX(-72deg);animation-direction:reverse;opacity:.4;-webkit-mask-image:linear-gradient(to top,#000 0,transparent 85%);mask-image:linear-gradient(to top,#000 0,transparent 85%)}
+.jy-gw:after{content:"";position:absolute;left:0;right:0;top:60%;height:1px;background:#fff;box-shadow:0 0 14px 2px #fff;opacity:.8}
+@keyframes jygrid{from{background-position:0 0,0 0}to{background-position:0 84px,0 0}}
+@media(prefers-reduced-motion:reduce){.jy-g{animation:none}}
+@media(max-width:680px){.jy-g{background-size:56px 56px}@keyframes jygrid{from{background-position:0 0,0 0}to{background-position:0 56px,0 0}}}
 .jy-title{margin:0;font:400 clamp(110px,24vw,380px)/.8 var(--goth);letter-spacing:-.02em;text-align:center;cursor:pointer;outline:0}
+.jy-logo{display:block;width:min(86vw,820px);height:auto;margin:0 auto}
 .jy-spin{display:inline-block;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .jy-spin span{font-style:italic;color:transparent;-webkit-text-stroke:1.5px #fff}
 .jy-title:hover .jy-spin,.jy-title:focus-visible .jy-spin,.jy-title.on .jy-spin{animation:jyspin .32s linear infinite}
@@ -3842,6 +3882,7 @@ article.a>.ph{grid-column:1 / -1}
   document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.copy,lab=b.textContent;function ok(){b.textContent='COPIATO ✓';setTimeout(function(){b.textContent=lab},1600)}
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){prompt('Copia l\'indirizzo:',t)});else prompt('Copia l\'indirizzo:',t)})});
   /* --- home hero "Ipnosi": spirale disegnata una volta + gatto che segue il mouse --- */
+  (function(){var n=document.querySelectorAll('.hxa-n span');if(!n.length||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){if(n[3])n[3].classList.add('on');return}var k=0;setInterval(function(){if(document.hidden)return;n.forEach(function(e,i){e.classList.toggle('on',i===k)});k=(k+1)%9},700)})();
   (function(){var h=document.querySelector('.hx');if(!h)return;var d='';for(var i=0;i<=420;i++){var t=i/420*Math.PI*2*4.2,r=1.5+t*1.6;d+=(i?'L':'M')+(50+r*Math.cos(t)).toFixed(1)+' '+(50+r*Math.sin(t)).toFixed(1)}
     var pth=h.querySelector('.hx-sp-path');if(pth)pth.setAttribute('d',d);
     if(matchMedia('(pointer:coarse)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var q=false,x=0,y=0;
