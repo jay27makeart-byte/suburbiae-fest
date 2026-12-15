@@ -312,6 +312,10 @@ img.a{object-fit:contain;display:block}
 @media (prefers-reduced-motion:reduce){.hm-zine .zn-ring{animation:none}}
 .hm-ig-l{position:absolute;left:calc(100% + 10 * var(--u));top:50%;translate:0 -50%;white-space:nowrap;font:calc(8 * var(--u))/1 var(--mono);letter-spacing:.12em;color:#000;opacity:0;transition:opacity .25s,translate .25s}
 .hm-ig:hover{background:#000!important;color:var(--red)}
+.hm-play{color:#000;font:700 max(8px,calc(9.5 * var(--u)))/1 var(--mono,"Space Mono",monospace);letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.hm-play:hover{background:#000!important;color:var(--red)}
+.hm-ig-l{display:none!important}
+@media (max-width:680px){.grp.patr-row .hm-play{flex:0 0 auto!important;width:auto!important;height:26px!important;min-height:0!important;padding:0 11px!important;font-size:8.5px!important;line-height:1!important;border-radius:13px!important;margin-left:auto}}
 .hm-ig:hover .hm-ig-l{opacity:1;translate:4px -50%}
 @media (max-width:680px){.mhead .hm-ig{display:grid!important;place-items:center;width:40px!important;height:40px!important;aspect-ratio:auto!important;flex:0 0 auto}.hm-ig-l{display:none}}
 /* home: contatto via mail */
@@ -449,6 +453,7 @@ img.a{object-fit:contain;display:block}
       <p class="a t f-mono c-r" style="--x:20;--y:570;--w:170;--fs:13;--lh:11;--ls:-1.2">ORGANIZZATO DA</p>
       <a href="/jay27/" aria-label="JAY27, chi siamo" style="display:contents"><img class="a jay" src="/assets/jay27-logo-pieno.svg" alt="JAY27" style="--x:20;--y:588;--w:72.2;--h:44"></a>
     </div>
+    <a class="a btn hm-play" href="/undersub/" style="--x:433;--y:592.5;--w:158;--h:35;border-radius:calc(18 * var(--u));background:var(--red)">VUOI SUONARE AL FEST?</a>
     <p class="a t f-mono c-r deco" style="--x:906.4;--y:570;--w:97.6;--fs:13;--lh:11;--ls:-1.2">PATROCINIO</p>
     <img class="a keepw patr" src="/assets/patrocinio-teramo.webp" alt="Città di Teramo" style="--x:906.4;--y:588;--w:34.9;--h:44">
     <img class="a keepw patr" src="/assets/patrocinio-bim.webp" alt="BIM Teramo, Consorzio dei Comuni del Vomano e Tordino" style="--x:953.3;--y:588;--w:50.7;--h:44">
