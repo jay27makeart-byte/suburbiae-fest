@@ -186,6 +186,20 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @keyframes presso{to{transform:translateX(calc(-50% - 28 * var(--u)))}}
 .patr{object-fit:contain;object-position:left bottom}
 .logo-img img{display:block;width:100%;height:100%;object-fit:contain;object-position:left bottom}
+/* logo: effetto macchina da scrivere / hacker */
+.logo-img{position:absolute}
+.lfx{position:absolute;left:0;bottom:0;width:100%;aspect-ratio:426/46;pointer-events:none;opacity:0;color:var(--ink,#070606)}
+.logo-img.lfx-on .lfx{opacity:1}.logo-img.lfx-on>img{opacity:0}
+.lfx-s{position:absolute;top:0;height:100%;background-repeat:no-repeat;overflow:visible}
+.lfx-s .im{position:absolute;inset:0;background-repeat:no-repeat;opacity:0}
+.lfx-s.done .im{opacity:1}
+.lfx-s .tx{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font:700 .86em/1 "Space Mono",monospace;white-space:nowrap}
+.lfx-s.scr .tx{display:flex}
+.lfx-c{position:absolute;top:8%;height:84%;width:max(2px,.09em);background:var(--red,#EA3325);opacity:0;animation:lfxb .8s steps(2,jump-none) infinite}
+.logo-img.lfx-on .lfx-c{opacity:1}
+@keyframes lfxb{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.lfx{display:none}.logo-img.lfx-on>img{opacity:1}}
+
 
 /* ed3 cards */
 .card3{border:1.5px solid var(--red2);border-radius:calc(23 * var(--u));overflow:hidden;background:#140c0a}
@@ -272,14 +286,14 @@ img.a{object-fit:contain;display:block}
 /* home hero: concept "Ipnosi" (ingresso, occhi a spirale che girano, battito della stella, segue il mouse) */
 .hx{--px:0;--py:0}
 .hx>*{position:absolute}
-.hx-sunw{inset:0;transform:translate(calc(var(--px) * -6px),calc(var(--py) * -6px));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.hx-sunw{inset:-6.5% 0 6.5% 0;transform:translate(calc(var(--px) * -6px),calc(var(--py) * -6px));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .hx-beat{position:absolute;inset:0;animation:hxbeat 4.5s ease-in-out 1.6s infinite}
 .hx-sun{display:block;width:100%;height:100%;object-fit:contain;animation:hxin 1.3s cubic-bezier(.2,.8,.2,1) both,hxrot 6s linear 1.3s infinite}
 @keyframes hxrot{to{rotate:360deg}}
 @keyframes hxin{from{transform:scale(.35) rotate(-120deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes hxspin{to{transform:rotate(360deg)}}
 @keyframes hxbeat{0%,70%,100%{transform:scale(1)}78%{transform:scale(1.06)}86%{transform:scale(.99)}92%{transform:scale(1.03)}}
-.hx-catw{left:26.2%;top:19.2%;width:47.6%;height:61.6%;transform:translate(calc(var(--px) * 10px),calc(var(--py) * 8px)) rotate(calc(var(--px) * 2deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.hx-catw{left:26.2%;top:12.7%;width:47.6%;height:61.6%;transform:translate(calc(var(--px) * 10px),calc(var(--py) * 8px)) rotate(calc(var(--px) * 2deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .hx-cat{position:absolute;inset:0;animation:hxrise 1.1s cubic-bezier(.2,.8,.2,1) .35s both,hxbreathe 6s ease-in-out 1.5s infinite alternate}
 .hx-cat img{display:block;width:100%;height:100%;object-fit:contain}
 @keyframes hxrise{from{transform:translateY(18%) scale(.92);opacity:0}to{transform:none;opacity:1}}
@@ -337,8 +351,9 @@ img.a{object-fit:contain;display:block}
 .hm-zine svg{display:block;width:100%;height:100%;overflow:visible}
 .hm-zine .zn-ring{transform-origin:60px 60px;animation:spin 70s linear infinite}
 .hm-zine:hover{transform:rotate(-7deg) scale(1.07)}
+.hm-zine{animation:zinespin 16s linear infinite}.is-off .hm-zine,.is-off .hm-zine .zn-ring{animation-play-state:running!important}@keyframes zinespin{from{rotate:-14deg}to{rotate:346deg}}
 @media (max-width:680px){.mhead .hm-zine{display:block!important;width:46px!important;height:46px!important;aspect-ratio:auto!important;flex:0 0 auto;filter:none}.mhead .hm-zine .zn-ring{animation:none}}
-@media (prefers-reduced-motion:reduce){.hm-zine .zn-ring{animation:none}}
+@media (prefers-reduced-motion:reduce){.hm-zine .zn-ring{animation:none}.hm-zine{animation:none}}
 .hm-ig-l{position:absolute;left:calc(100% + 10 * var(--u));top:50%;translate:0 -50%;white-space:nowrap;font:calc(8 * var(--u))/1 var(--mono);letter-spacing:.12em;color:#000;opacity:0;transition:opacity .25s,translate .25s}
 .hm-ig:hover{background:#000!important;color:var(--red)}
 .hm-play{color:#000;font:700 max(8px,calc(9.5 * var(--u)))/1 var(--mono,"Space Mono",monospace);letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
@@ -382,7 +397,7 @@ img.a{object-fit:contain;display:block}
   
   
   
-  .mhead{display:flex!important;align-items:center;justify-content:space-between;gap:10px;order:0}
+  .mhead{display:flex!important;align-items:flex-end;justify-content:space-between;gap:10px;order:0}
   .mhead .logo{font-size:22px;-webkit-text-stroke:.8px var(--ink)}
   .mhead .logo-img{width:190px!important;height:21px!important;aspect-ratio:auto!important;margin-right:auto}
   
@@ -431,7 +446,8 @@ img.a{object-fit:contain;display:block}
   
   .tick2.f-fest{font-size:110px;line-height:1.05;letter-spacing:-3px}
   /* patrocinio: JAY27 e loghi piccoli, tutti sulla stessa riga */
-  .grp.patr-row{flex-wrap:wrap;align-items:flex-end;gap:6px 14px}
+  .grp.patr-row{flex-wrap:nowrap;align-items:flex-start;gap:6px 26px}
+  .grp.patr-row>div{display:flex!important;flex-wrap:wrap;align-items:flex-end;gap:6px 10px;flex:0 0 auto}
   .grp.patr-row p.a.t{flex:0 0 100%!important;width:auto!important;min-height:0}
   .grp.patr-row p.a.t.deco{display:block!important}
   .grp.patr-row .a.jay{flex:0 0 auto!important;width:auto!important;height:24px!important;min-height:0}
@@ -459,7 +475,7 @@ img.a{object-fit:contain;display:block}
 
   <!-- hero eye + sun -->
   <div class="a hero3 hx" style="--x:302;--y:80;--w:420;--h:420">
-    <div class="hxa" aria-hidden="true"><i class="hxa-rows"></i><i class="hxa-cols"></i><i class="hxa-plate"></i><i class="hxa-reg a"></i><i class="hxa-reg b"></i><i class="hxa-reg c"></i><i class="hxa-reg d"></i><i class="hxa-ruler"></i><span class="hxa-c tav"><b>TAV. I</b> ✶ FOGLIO N°01</span><span class="hxa-big">Il gatto<br>nero.</span><span class="hxa-c fig">FIG. 1 — Nove vite,<br>zero paura.<br>Unexpected Fest,<br>Teramo.</span><span class="hxa-c vt">ARENA DE CAROLIS ✶ PARCO FLUVIALE ✶ VIA DEL TIRO</span><span class="hxa-c ed"><b>III</b> EDIZIONE ✶ DAY ONE · DAY TWO</span><span class="hxa-c lv">LE NOVE VITE</span><span class="hxa-n"><span>I</span><span>II</span><span>III</span><span>IV</span><span>V</span><span>VI</span><span>VII</span><span>VIII</span><span>IX</span></span></div>
+    <div class="hxa" aria-hidden="true"><i class="hxa-rows"></i><i class="hxa-cols"></i><i class="hxa-plate"></i><i class="hxa-reg a"></i><i class="hxa-reg b"></i><i class="hxa-reg c"></i><i class="hxa-reg d"></i><i class="hxa-ruler"></i><span class="hxa-c vt">ARENA DE CAROLIS ✶ PARCO FLUVIALE ✶ VIA DEL TIRO</span></div>
     <div class="hx-sunw"><div class="hx-beat"><img class="hx-sun" src="/assets/sun-red.webp" alt=""></div></div>
     <i class="hx-sp s1" aria-hidden="true"></i><i class="hx-sp s2" aria-hidden="true"></i><i class="hx-sp s3" aria-hidden="true"></i><i class="hx-sp s4" aria-hidden="true"></i>
     <div class="hx-catw"><div class="hx-cat">
@@ -482,10 +498,11 @@ img.a{object-fit:contain;display:block}
       <p class="a t f-mono c-r" style="--x:20;--y:570;--w:170;--fs:13;--lh:11;--ls:-1.2">ORGANIZZATO DA</p>
       <a href="/jay27/" aria-label="JAY27, chi siamo" style="display:contents"><img class="a jay" src="/assets/jay27-logo-pieno.svg" alt="JAY27" style="--x:20;--y:588;--w:72.2;--h:44"></a>
     </div>
-    <a class="a btn hm-play" href="/undersub/" style="--x:433;--y:592.5;--w:158;--h:35;border-radius:calc(18 * var(--u));background:var(--red)">VUOI SUONARE AL FEST?</a>
-    <p class="a t f-mono c-r deco" style="--x:906.4;--y:570;--w:97.6;--fs:13;--lh:11;--ls:-1.2">PATROCINIO</p>
-    <img class="a keepw patr" src="/assets/patrocinio-teramo.webp" alt="Città di Teramo" style="--x:906.4;--y:588;--w:34.9;--h:44">
-    <img class="a keepw patr" src="/assets/patrocinio-bim.webp" alt="BIM Teramo, Consorzio dei Comuni del Vomano e Tordino" style="--x:953.3;--y:588;--w:50.7;--h:44">
+    <div style="display:contents">
+    <p class="a t f-mono c-r deco" style="--x:150;--y:570;--w:97.6;--fs:13;--lh:11;--ls:-1.2">PATROCINIO</p>
+    <img class="a keepw patr" src="/assets/patrocinio-teramo.webp" alt="Città di Teramo" style="--x:150;--y:588;--w:34.9;--h:44">
+    <img class="a keepw patr" src="/assets/patrocinio-bim.webp" alt="BIM Teramo, Consorzio dei Comuni del Vomano e Tordino" style="--x:196.9;--y:588;--w:50.7;--h:44">
+    </div>
   </div>
   <div class="a bg-k deco" style="--x:20;--y:638;--w:984;--h:1"></div>
 
@@ -4201,4 +4218,76 @@ const sh=pp.querySelector('[data-share]');
 if(sh)sh.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const u=location.origin+'/jay27/#eventi';if(navigator.share)navigator.share({title:'Eventi JAY27',url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u)});
 document.body.appendChild(pp);
 })();</script>
+<script>
+(function(){
+var box=document.querySelector('.logo-img'),img=box&&box.querySelector('img');if(!box||!img)return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var SRC='/assets/logo-suburbiae.png',FIN='SUBURBIÆ',CH='01#$%&*+<>/\\=?!{}[]ÆSUBRI',slots=[],cur,timer,alive=true;
+function rnd(a,b){return a+Math.random()*(b-a)}
+function build(segs,W,H){
+  var o=document.createElement('span');o.className='lfx';o.setAttribute('aria-hidden','true');o.style.fontSize=(box.getBoundingClientRect().height||22)*1+'px';
+  segs.forEach(function(g,i){
+    var L=g[0]/W,R=g[1]/W,w=R-L,e=document.createElement('span');e.className='lfx-s';
+    e.style.left=(L*100)+'%';e.style.width=(w*100)+'%';
+    var im=document.createElement('span');im.className='im';im.style.backgroundImage='url('+SRC+')';im.style.backgroundSize=(100/w)+'% 100%';im.style.backgroundPosition=(L/(1-w)*100)+'% 0';
+    var tx=document.createElement('span');tx.className='tx';
+    e.appendChild(im);e.appendChild(tx);o.appendChild(e);slots.push({e:e,tx:tx,st:0,L:L,R:R});
+  });
+  cur=document.createElement('i');cur.className='lfx-c';o.appendChild(cur);
+  box.appendChild(o);
+}
+function setSt(i,st){var s=slots[i];s.st=st;s.e.classList.toggle('done',st===2);s.e.classList.toggle('scr',st===1);if(st===1)s.tx.textContent=CH.charAt(Math.floor(Math.random()*CH.length))}
+function curAt(i){var x=i<0?0:slots[i].R;cur.style.left=(x*100+0.8)+'%'}
+function tick(){slots.forEach(function(s){if(s.st===1)s.tx.textContent=CH.charAt(Math.floor(Math.random()*CH.length))})}
+function later(f,ms){timer=setTimeout(function(){if(alive&&!document.hidden)f();else if(alive)timer=setTimeout(function(){later(f,0)},500)},ms)}
+function active(on){box.classList.toggle('lfx-on',on)}
+function typeIn(done,fast){
+  active(true);slots.forEach(function(s,i){setSt(i,0)});curAt(-1);var i=0;
+  (function nx(){
+    if(i>=slots.length){later(function(){curAt(slots.length-1);later(function(){active(false);done&&done()},500)},120);return}
+    var k=i++;setSt(k,1);curAt(k);
+    later(function(){setSt(k,2);nx()},fast?rnd(60,120):rnd(170,330));
+  })();
+}
+function erase(done){
+  active(true);slots.forEach(function(s,i){setSt(i,2)});var i=slots.length-1;
+  (function nx(){
+    if(i<0){curAt(-1);later(done,320);return}
+    setSt(i,0);curAt(i-1);i--;later(nx,rnd(45,90));
+  })();
+}
+function glitch(done){
+  active(true);slots.forEach(function(s,i){setSt(i,1)});curAt(slots.length-1);var i=0;
+  later(function(){(function nx(){
+    if(i>=slots.length){later(function(){active(false);done&&done()},200);return}
+    setSt(i,2);i++;later(nx,rnd(60,110));
+  })()},rnd(420,620));
+}
+function loop(){
+  later(function(){
+    if(Math.random()<.5)erase(function(){typeIn(loop,false)});else glitch(loop);
+  },rnd(6500,10500));
+}
+var ti=setInterval(tick,55);
+function start(){typeIn(loop,false)}
+function init(){
+  var c=document.createElement('canvas'),im=new Image();
+  im.onload=function(){
+    var W=im.naturalWidth,H=im.naturalHeight;c.width=W;c.height=H;var x=c.getContext('2d');x.drawImage(im,0,0);
+    var d=x.getImageData(0,0,W,H).data,cols=[];
+    for(var X=0;X<W;X++){var ink=false;for(var Y=0;Y<H;Y++){if(d[(Y*W+X)*4+3]>40){ink=true;break}}cols.push(ink)}
+    var segs=[],a=-1;
+    for(var X=0;X<=W;X++){if(X<W&&cols[X]){if(a<0)a=X}else if(a>=0){segs.push([a,X]);a=-1}}
+    if(segs.length!==8){alive=false;clearInterval(ti);return}
+    /* ogni slot arriva a meta' dello spazio col vicino, cosi' non restano buchi */
+    var out=segs.map(function(g,i){var L=i===0?0:(segs[i-1][1]+g[0])/2,R=i===segs.length-1?W:(g[1]+segs[i+1][0])/2;return[L,R]});
+    build(out,W,H);
+    var inc=document.getElementById('incoming');
+    if(inc&&!inc.hidden){var mo=new MutationObserver(function(){if(inc.hidden){mo.disconnect();setTimeout(start,500)}});mo.observe(inc,{attributes:true,attributeFilter:['hidden']})}else start();
+  };
+  im.src=SRC;
+}
+init();
+})();
+</script>
 </body></html>
