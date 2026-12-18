@@ -33,7 +33,36 @@
 }
 
 .seo-h1{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
-</style></head><body>
+</style>
+<style id="incoming-css">
+.inc{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.4vh,22px);padding:16px;opacity:0;transition:opacity .5s}
+.inc.on{opacity:1}
+.inc[hidden]{display:none}
+.inc-k{margin:0;font:700 clamp(12px,1.6vw,16px)/1 var(--mono);letter-spacing:.4em;color:var(--red);animation:incb 1.4s steps(2,jump-none) infinite}
+.inc-i{display:block;width:auto;height:auto;max-width:min(100%,78vh);max-height:68vh;object-fit:contain}
+.inc-x{font:700 13px/1 var(--mono);letter-spacing:.3em;color:var(--cream);background:none;border:1px solid var(--cream);padding:16px 34px;cursor:pointer;transition:background .2s,color .2s}
+.inc-x:hover,.inc-x:focus-visible{background:var(--cream);color:#000}
+@keyframes incb{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.inc-k{animation:none}}
+</style>
+</head><body>
+<div class="inc" id="incoming" role="dialog" aria-modal="true" aria-label="Incoming: Biglietti al buio" hidden>
+  <p class="inc-k">INCOMING</p>
+  <img class="inc-i" src="/assets/biglietti-al-buio.webp" width="1254" height="1254" alt="Biglietti al buio: gatto nero a tre occhi tra lettere rosse su fondo nero e giallo">
+  <button class="inc-x" type="button" id="incoming-x">CLOSE</button>
+</div>
+<script>
+(function(){var e=document.getElementById('incoming');if(!e)return;
+try{if(sessionStorage.getItem('incSeen'))return}catch(_){}
+e.hidden=false;document.documentElement.style.overflow='hidden';
+requestAnimationFrame(function(){requestAnimationFrame(function(){e.classList.add('on')})});
+var b=document.getElementById('incoming-x');b.focus({preventScroll:true});
+function c(){try{sessionStorage.setItem('incSeen','1')}catch(_){}
+e.classList.remove('on');document.documentElement.style.overflow='';
+setTimeout(function(){e.hidden=true},500);document.removeEventListener('keydown',k)}
+function k(ev){if(ev.key==='Escape')c()}
+b.addEventListener('click',c);document.addEventListener('keydown',k)})();
+</script>
 <style>
 :root{
   --cream:#FFE1A8; --red2:#EA3325; --red:#FF0005; --blood:#B70725; --crimson:#C80000;
