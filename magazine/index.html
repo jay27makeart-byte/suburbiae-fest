@@ -339,6 +339,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .h-mast{width:100%!important}
   .h-photo{aspect-ratio:4/3;height:auto!important;width:100%!important}
   .h-cap{align-self:flex-start;font-size:10px}
+  .h-tick{gap:12px}.h-tick>span:last-child{text-align:right}
   .h-cat{width:90px!important;align-self:flex-end;margin-top:-50px!important}
   .pil .w{font-size:17vw}.pil .rn{font-size:16px}.pil .ds{font-size:9.5px}.pil .ds b{font-size:18px}
   .h-man{font-size:10px}
@@ -351,8 +352,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .tl.w2 .nm small,.tl .cr{display:none}.sig{display:none}
   .row .c,.row .tgs,.row .m{display:none}.row h4{grid-column:2/-1}
   .zc{grid-column:span 6}
-  .tl.mq{aspect-ratio:auto!important;height:52px}.tl.mq div{font-size:34px}.chi-h.big{font-size:17vw}.chi-h.sm{font-size:24vw}.chi-p{font-size:20px}.chi-q{font-size:28px}.tl .stk2{width:26%}.mailbtn b{font-size:19px;overflow-wrap:normal}.roles a b{font-size:30px}
-  .tl.txt,.tl.join{grid-column:1/-1!important;aspect-ratio:auto!important}.tl.txt{min-height:360px;gap:18px}.tl.join{grid-template-columns:1fr;row-gap:20px}.tl.join .stk{display:none}
+  .tl.mq{aspect-ratio:auto!important;height:52px}.tl.mq div{font-size:34px}.chi-h.big{font-size:17vw}.chi-h.sm{font-size:19vw}.chi-p{font-size:20px}.chi-q{font-size:min(25px,6.6vw)}.tl.txt.red .chi-p{margin-bottom:calc(37vw - 60px)}.tl .stk2{width:26%}.mailbtn b{font-size:min(19px,5.2vw);overflow-wrap:normal}.roles a{grid-template-columns:34px minmax(0,1fr) auto}.roles a b{font-size:min(30px,8vw)}
+  .tl.txt,.tl.join{grid-column:1/-1!important;aspect-ratio:auto!important}.tl.txt{min-height:360px;gap:18px}.tl.join{grid-template-columns:minmax(0,1fr);row-gap:20px}.tl.join .stk{display:none}
   .chi-f{grid-template-columns:1fr}.tl.who .nm small{display:block}
   .rd{grid-template-columns:1fr;grid-template-rows:34vh 1fr}.rd .L .rm{font-size:60px}
   .lb{grid-template-columns:1fr}.lb .sd{display:none}.lb .ths{grid-template-columns:repeat(6,1fr)}
@@ -645,6 +646,7 @@ function apply(){const q=fq.trim().toLowerCase();let n=0;
   $('#cnt').textContent=n+(n===1?' articolo':' articoli');$('#empty').style.display=n?'none':'block';
   $$('#chips [data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===fc))}
 $('#q').oninput=e=>{fq=e.target.value;apply()};
+if(matchMedia('(max-width:760px)').matches)$('#q').placeholder='Cerca negli articoli…';
 $$('#chips [data-c]').forEach(b=>b.onclick=()=>{fc=b.dataset.c;apply()});
 $$('#chips [data-t]').forEach(b=>b.onclick=()=>{$('#q').value=b.dataset.t;fq=b.dataset.t;apply()});
 $$('[data-pick]').forEach(e=>e.onclick=()=>{fc=e.dataset.pick;closeAll();apply();document.getElementById('mosec').scrollIntoView()});
