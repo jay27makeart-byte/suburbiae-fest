@@ -324,12 +324,37 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .lb dl{display:grid;gap:12px}.lb dt{opacity:.55}
 .lb .ar{margin-top:auto;display:flex;gap:8px}
 .lb .ar button{flex:1;border:1.5px solid var(--bone);padding:12px}.lb .ar button:hover{background:var(--red);border-color:var(--red)}
-.mnu{position:fixed;inset:0;z-index:320;background:var(--ink);padding:16px var(--m) 24px;display:flex;flex-direction:column;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);visibility:hidden}
+/* menu «Sommario» (2026-12-30): pilastri come in copertina + rubriche a filetto, ogni voce su una riga */
+.mnu{position:fixed;inset:0;z-index:320;background:var(--ink);overflow-y:auto;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);visibility:hidden}
 .mnu.on{transform:none;visibility:visible}
-.mnu .it{display:grid;grid-template-columns:60px 1fr auto;align-items:baseline;border-top:1px solid var(--bone);padding:2px 0;cursor:pointer}
-.mnu .it h4{font-family:var(--sans);font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:clamp(50px,9vh,120px);line-height:.9;transition:.2s}
-.mnu .it:hover h4{color:var(--red);padding-left:16px}
-.mnu .it:last-child{border-bottom:1px solid var(--bone)}
+.mnu .mi{width:min(100%,1360px);min-height:100%;margin:0 auto;padding:16px var(--m) 22px;display:flex;flex-direction:column}
+.m-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(239,230,210,.35)}
+.m-top .lg{font:400 28px/1 var(--serif);text-transform:none;letter-spacing:0}
+.m-meta{display:flex;justify-content:space-between;align-items:center;padding-top:9px}
+.m-hd{display:flex;align-items:baseline;justify-content:space-between;margin:clamp(18px,3vh,34px) 0 10px}
+.m-hd h2{font:italic 400 clamp(40px,4.4vw,64px)/1 var(--serif);color:var(--red)}
+.m-b{display:grid;gap:22px}
+.m-pils{border-bottom:2px solid var(--bone)}
+.m-pil{display:grid;grid-template-columns:24px 1fr auto;align-items:center;column-gap:10px;border-top:2px solid var(--bone);padding:9px 0 8px}
+.m-pil .rn{font:400 15px/1 var(--serif);align-self:start;padding-top:4px}
+.m-pil .w{font-family:var(--sans);font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:clamp(56px,6.4vw,96px);line-height:.84;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px var(--bone);transition:color .2s,-webkit-text-stroke-color .2s,letter-spacing .2s}
+.m-pil.p1 .w{color:var(--red);-webkit-text-stroke:0}
+.m-pil .n{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.m-pil .n .sg{width:22px;height:22px}
+.m-pil .n i{font:italic 400 22px/1 var(--serif)}
+.m-pil small{grid-column:2/4;margin-top:6px;opacity:.6}
+.m-pil:hover .w,.m-pil:focus-visible .w{color:var(--red);-webkit-text-stroke:0;letter-spacing:.01em}
+.m-pil.p1:hover .w,.m-pil.p1:focus-visible .w{color:var(--bone)}
+.m-rb a{display:grid;grid-template-columns:24px auto 1fr;align-items:baseline;column-gap:10px;padding:9px 0 8px;border-bottom:1px solid rgba(239,230,210,.3)}
+.m-rb a:first-child{border-top:1px solid rgba(239,230,210,.3)}
+.m-rb .rn{font:400 14px/1 var(--serif);color:var(--red)}
+.m-rb b{font-family:var(--sans);font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:clamp(25px,2.4vw,36px);line-height:.84;transition:color .2s,padding .2s}
+.m-rb .mono{text-align:right;opacity:.6}
+.m-rb a:hover b,.m-rb a:focus-visible b{color:var(--red);padding-left:8px}
+.m-out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:22px}
+.m-out a{border:1.5px solid var(--bone);height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+.m-out a:hover{background:var(--red);border-color:var(--red);color:#fff}
+@media(min-width:900px){.m-b{grid-template-columns:7fr 5fr;gap:clamp(30px,4vw,64px);align-items:stretch}.m-rb{display:flex;flex-direction:column;border-top:2px solid var(--bone);border-bottom:2px solid var(--bone)}.m-rb a{flex:1;align-items:center}.m-rb a:first-child{border-top:0}.m-rb a:last-child{border-bottom:0}.m-out{grid-template-columns:repeat(12,1fr)}.m-out a:first-child{grid-column:1/4}.m-out a:last-child{grid-column:10/13}}
 @media(max-width:900px){.zc{grid-column:span 6}}
 @media(max-width:760px){
   .nav nav{display:none}
@@ -546,12 +571,25 @@ header.hero .h-band{bottom:2cqw}
     <dl class="mono"><div><dt>Evento</dt>Suburbiæ Fest, 3ª edizione</div><div><dt>Luogo</dt>Arena De Carolis, Teramo</div><div><dt>Totale</dt>131 foto</div></dl>
     <div class="ar"><button id="lbp">←</button><button id="lbnx">→</button></div></div>
 </div>
-<div class="mnu" id="mnu"><div class="mono" style="display:flex;justify-content:space-between;margin-bottom:14px"><span>Æ-Zine ✶ N°01</span><button class="btn-o" id="mx">Chiudi ✕</button></div>
-  <div>
-    <div class="it" data-go="chi"><span class="mono">I</span><h4>About Suburbiæ Fest</h4><span class="mono">↓</span></div>
-    <a class="it" href="/"><span class="mono">II</span><h4>Suburbiæ Fest</h4><span class="mono">sito →</span></a>
-    <a class="it" href="/jay27/"><span class="mono">III</span><h4>JAY27</h4><span class="mono">sito →</span></a>
-  </div></div>
+<div class="mnu" id="mnu" aria-hidden="true"><div class="mi">
+  <div class="m-top mono"><span class="lg">Æ-zine</span><button class="btn-o" id="mx">Chiudi ✕</button></div>
+  <div class="m-meta mono"><span>N°01 ✶ in arrivo ✶ Teramo</span><span class="moons" aria-hidden="true"><i style="--p:-100%"></i><i style="--p:-50%"></i><i style="--p:0%"></i><i style="--p:50%"></i><i style="--p:100%"></i></span></div>
+  <div class="m-hd"><h2>Sommario</h2><span class="mono">numero 01</span></div>
+  <div class="m-b">
+    <nav class="m-pils" aria-label="Sezioni">
+      <a class="m-pil p1" href="#mosec" data-pick="sub"><span class="rn">I</span><span class="w">Subcultura</span><span class="n"><svg class="sg" aria-hidden="true"><use href="#sg-sub"/></svg><i>06</i></span><small class="mono">skate, punk, tatuaggi, cassette, scena</small></a>
+      <a class="m-pil" href="#mosec" data-pick="band"><span class="rn">II</span><span class="w">Band</span><span class="n"><svg class="sg" aria-hidden="true"><use href="#sg-band"/></svg><i>06</i></span><small class="mono">quelle che salgono sul palco</small></a>
+      <a class="m-pil" href="#mosec" data-pick="des"><span class="rn">III</span><span class="w">Design</span><span class="n"><svg class="sg" aria-hidden="true"><use href="#sg-des"/></svg><i>06</i></span><small class="mono">quello dietro la subcultura</small></a>
+    </nav>
+    <nav class="m-rb" aria-label="Rubriche">
+      <a href="#mz" data-go="mz"><span class="rn">IV</span><b>Microzine</b><span class="mono">work in progress</span></a>
+      <a href="#arch" data-go="arch"><span class="rn">V</span><b>Archivio</b><span class="mono">cerca ⌕</span></a>
+      <a href="#chi" data-go="chi"><span class="rn">VI</span><b>Chi siamo</b><span class="mono">dal basso</span></a>
+      <a href="#unisciti" data-go="unisciti"><span class="rn">VII</span><b>Unisciti</b><span class="mono">scrivici →</span></a>
+    </nav>
+  </div>
+  <div class="m-out mono"><a href="/">← Sito</a><a href="/jay27/">JAY27 →</a></div>
+</div></div>
 
 <script>
 const A='/assets/';const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
