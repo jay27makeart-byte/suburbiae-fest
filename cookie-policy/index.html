@@ -1488,6 +1488,7 @@ body.mk-lock{overflow:hidden}
   <header class="gl-top">
     <span class="gl-lab">Æ-GALLERY / ARCHIVIO DEL FEST</span>
     <a class="gl-x" href="/" aria-label="Chiudi e torna alla home">×</a>
+    <button class="mbtn tb-menu" data-menu aria-label="Apri menu" aria-expanded="false"><span></span></button>
   </header>
   <nav class="gl-flt" aria-label="Filtra per edizione">
     <span class="gl-flt-lab">FILTRA ✶</span>
@@ -1674,6 +1675,7 @@ body.mk-lock{overflow:hidden}
     <span class="bz-lab">SUB—BAZAR / MERCATINO DEL FEST</span>
     <span class="bz-lab bz-date">UNEXPECTED FEST · TERAMO</span>
     <a class="bz-x" href="/" aria-label="Chiudi e torna alla home">×</a>
+    <button class="mbtn tb-menu" data-menu aria-label="Apri menu" aria-expanded="false"><span></span></button>
   </header>
 
   <div class="bz-hero">
@@ -1889,6 +1891,7 @@ body.mk-lock{overflow:hidden}
     <span class="cp-lab">SUB—CAMPING / DORMI AL FEST</span>
     <span class="cp-lab cp-date">UNEXPECTED FEST · TERAMO</span>
     <a class="cp-x" href="/" aria-label="Chiudi e torna alla home">×</a>
+    <button class="mbtn tb-menu" data-menu aria-label="Apri menu" aria-expanded="false"><span></span></button>
   </header>
 
   <div class="cp-hero">
@@ -2509,6 +2512,7 @@ body.mk-lock{overflow:hidden}
     <span class="pt-lab">PARTNERSHIP / SPONSOR &amp; PARTNER</span>
     <span class="pt-lab pt-date">TERAMO, ABRUZZO · INDEPENDENT FESTIVAL</span>
     <a class="pt-x" href="/" aria-label="Chiudi e torna alla home">×</a>
+    <button class="mbtn tb-menu" data-menu aria-label="Apri menu" aria-expanded="false"><span></span></button>
   </header>
 
   <div class="pt-hero">
@@ -2728,7 +2732,7 @@ body.mk-lock{overflow:hidden}
 <section class="view" id="v-alllinks" data-page="alllinks" style="background:#000">
 <div class="lkm">
   <div class="mn-sky" aria-hidden="true"></div>
-  <header class="mn-top"><span class="mn-lab">ALL LINKS ✶ SUBURBIÆ · UNEXPECTED FEST</span><span class="mn-lab">TERAMO ✶ ARENA DE CAROLIS</span></header>
+  <header class="mn-top"><span class="mn-lab">ALL LINKS ✶ SUBURBIÆ · UNEXPECTED FEST</span><span class="mn-lab">TERAMO ✶ ARENA DE CAROLIS</span><button class="mbtn tb-menu" data-menu aria-label="Apri menu" aria-expanded="false"><span></span></button></header>
   <div class="lkm-hero">
     <div><p class="lkm-k">✶ TUTTO IL FEST IN UNA PAGINA</p><p class="lkm-t">All <em>links.</em></p></div>
   </div>
@@ -2823,6 +2827,7 @@ body.mk-lock{overflow:hidden}
     <span class="fq-lab">FAQ / INFO PER CHI VIENE AL FEST</span>
     <span class="fq-lab fq-date">ARENA DE CAROLIS · TERAMO</span>
     <a class="fq-x" href="/" aria-label="Chiudi e torna alla home">×</a>
+    <button class="mbtn tb-menu" data-menu aria-label="Apri menu" aria-expanded="false"><span></span></button>
   </header>
 
   <div class="fq-hero">
@@ -3209,6 +3214,7 @@ a.fq-card{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
     <span class="jy-lab">JAY27 / ASSOCIAZIONE CULTURALE A.P.S + A.S.D.</span>
     <span class="jy-lab jy-date">TERAMO, ABRUZZO · CHI C'È DIETRO SUBURBIÆ</span>
     <a class="jy-x" href="/" aria-label="Chiudi e torna alla home">×</a>
+    <button class="mbtn tb-menu" data-menu aria-label="Apri menu" aria-expanded="false"><span></span></button>
   </header>
 
   <div class="jy-hero">
@@ -3607,7 +3613,7 @@ a.fq-card{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
 <!-- ====================================================== LEGAL -->
 <section class="view" id="v-privacy-policy" data-page="privacy-policy">
   <article class="legal">
-    <a href="/" class="btn egal" style="display:inline-flex;padding:6px 10px;font-size:11px">← HOME</a>
+    <div class="legal-bar"><a href="/" class="btn egal" style="display:inline-flex;padding:6px 10px;font-size:11px">← HOME</a><button class="mbtn tb-menu" data-menu aria-label="Apri menu" aria-expanded="false"><span></span></button></div>
     <h1>PRIVACY POLICY</h1>
     <p>La presente Privacy Policy descrive le modalità con cui JAY27 A.P.S + A.S.D. tratta i dati personali degli utenti che visitano il sito www.suburbiaefest.com e interagiscono con le attività collegate a Suburbiæ Fest.</p>
     <h2>1. Titolare del trattamento</h2>
@@ -3617,7 +3623,7 @@ a.fq-card{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
 </section>
 <section class="view" id="v-cookie-policy" data-page="cookie-policy">
   <article class="legal">
-    <a href="/" class="btn egal" style="display:inline-flex;padding:6px 10px;font-size:11px">← HOME</a>
+    <div class="legal-bar"><a href="/" class="btn egal" style="display:inline-flex;padding:6px 10px;font-size:11px">← HOME</a><button class="mbtn tb-menu" data-menu aria-label="Apri menu" aria-expanded="false"><span></span></button></div>
     <h1>COOKIE POLICY</h1>
     <div class="ph lt" style="height:200px;margin-top:24px"><i style="font-size:11px">[ Testo completo della cookie policy da riportare dall'originale ]</i></div>
   </article>
@@ -4272,6 +4278,20 @@ article.a>.ph{grid-column:1 / -1}
 })();
 </script>
 
+<style id="tb-menu">
+/* pulsante menu nelle barre in alto delle pagine interne (2027-01-02) */
+.gl{--tk:var(--red);--tb:#000}.bz{--tk:#000;--tb:var(--lilac)}.cp{--tk:#000;--tb:var(--peach)}.pt{--tk:var(--cream);--tb:#000}
+.fq{--tk:#000;--tb:var(--cream)}.jy{--tk:#fff;--tb:#000}.lkm{--tk:var(--cream);--tb:#000}.legal{--tk:#000;--tb:var(--cream)}
+.tb-menu{width:44px;height:30px;flex:0 0 auto;margin-left:-8px;border:1px solid var(--tk);border-radius:4px;background:transparent;cursor:pointer}
+.tb-menu span{width:16px;height:11px;--lw:1.6px;color:var(--tk)}
+.tb-menu:hover,.tb-menu:focus-visible{background:var(--tk)}
+.tb-menu:hover span,.tb-menu:focus-visible span{color:var(--tb)}
+.lkm .mn-top{justify-content:flex-start;gap:16px}.lkm .mn-top .mn-lab:first-child{margin-right:auto}.lkm .mn-top .tb-menu{margin-left:0}
+.gl-top .gl-x{margin-left:auto}
+.legal-bar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.legal-bar .tb-menu{margin-left:0}
+@media (max-width:680px){.legal-bar .tb-menu{height:44px;width:48px;border-radius:6px}}
+</style>
 <style id="mobile-v2">
 /* =====================================================================
    Proposta MOBILE v2 · griglia comune + home
